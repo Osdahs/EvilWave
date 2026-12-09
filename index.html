@@ -3778,18 +3778,32 @@ button {background:#292c29!important;color:#5aff5a;text-shadow:0 0 5px currentCo
     }
 
     updateAccount();restoreAccount();
-    let lastTime = performance.now();
+    // Fixed 60 Hz simulation, independent of display refresh rate.
+    const FIXED_DT = 1 / 60;
+    let lastTime = null;
+    let accumulator = 0;
+    document.addEventListener('visibilitychange', () => {
+      lastTime = null;
+      accumulator = 0;
+    });
     function loop(now) {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      if (lastTime === null) lastTime = now;
+      accumulator += Math.max(0, Math.min(0.25, (now - lastTime) / 1000));
       lastTime = now;
+      while (accumulator + 1e-9 >= FIXED_DT) {
+        accumulator = Math.max(0, accumulator - FIXED_DT);
+        step(FIXED_DT);
+      }
+      draw();
+      requestAnimationFrame(loop);
+    }
+    function step(dt) {
       if (!previewPaused && !document.getElementById('registrationShade') && !worldModal.classList.contains('open') && !creatorModal.classList.contains('open') && !waveModal.classList.contains('open') && !jumpModal.classList.contains('open')) update(dt);
       if (isEnding()) {
         endingTime += dt;
         if(endingTime>=5.5){pageTime+=dt;if(!joyActive && retryTime<0)endingArmed=true;}
         if(retryTime>=0){retryTime+=dt;if(retryTime>=1.2){deaths=0;deathTypes.forEach(t=>deathCounts[t]=0);resetGame();}}
       }
-      draw();
-      requestAnimationFrame(loop);
     }
 
     settingsBtn.hidden=worldBtn.hidden=false;
