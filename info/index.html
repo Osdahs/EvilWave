@@ -1,92 +1,2064 @@
-<!DOCTYPE html>
-
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>EvilWave — Official Game Documentation</title><meta content="Official EvilWave game guide: campaign waves, enemies, survival mechanics, wave editor, registration and community publishing." name="description"/><link href="https://evilwave.xyz/info/" rel="canonical"/><link href="https://files.catbox.moe/03te83.png" rel="icon" type="image/png"/><meta content="EvilWave — Official Game Documentation" property="og:title"/><meta content="Official EvilWave game guide: campaign waves, enemies, survival mechanics, wave editor, registration and community publishing." property="og:description"/><meta content="https://files.catbox.moe/03te83.png" property="og:image"/><meta content="https://evilwave.xyz/info/" property="og:url"/><meta content="website" property="og:type"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "EvilWave", "url": "https://evilwave.xyz/", "image": "https://files.catbox.moe/03te83.png", "genre": ["Survival", "Arcade"], "gamePlatform": "Web browser", "description": "Official EvilWave game guide: campaign waves, enemies, survival mechanics, wave editor, registration and community publishing.", "creator": {"@type": "Person", "name": "Vidokl"}}</script><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b100d;color:#dce8df;font:16px/1.7 system-ui,sans-serif}a{color:#8af58b}header{padding:48px 24px;background:#111e15;border-bottom:1px solid #34543a}.hero{max-width:1100px;margin:auto;display:flex;gap:24px;align-items:center;flex-wrap:wrap}.hero img{width:112px;height:112px;object-fit:contain;border-radius:12px}h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:0;color:#a1ff92}.button{display:inline-block;background:#91f481;color:#102010;padding:10px 20px;border-radius:6px;font-weight:700;text-decoration:none;box-shadow:0 4px #386f35}.layout{max-width:1100px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;padding:32px 20px}nav{align-self:start;position:sticky;top:20px;max-height:90vh;overflow:auto;border:1px solid #304b35;padding:16px;border-radius:10px}nav a{display:block;padding:5px 0;text-decoration:none;font-size:14px}h2{color:#a1ff92;border-bottom:1px solid #304b35;padding-bottom:10px;margin-top:40px;scroll-margin-top:20px}h2:first-child{margin-top:0}h3{color:#e5f7e4;margin-bottom:0}p{margin-top:8px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #304b35;padding:9px;text-align:left;overflow-wrap:anywhere}th{background:#203425;color:#a1ff92}tr:nth-child(even){background:#111b14}footer{text-align:center;padding:24px;border-top:1px solid #304b35}@media(max-width:700px){.layout{grid-template-columns:1fr;gap:20px}nav{position:static;max-height:none}header{padding:28px 20px}td,th{padding:6px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-.lang{margin-left:auto;display:grid;gap:6px}.lang select{background:#203425;color:#a1ff92;border:1px solid #45694a;border-radius:6px;padding:10px;font:inherit}td{vertical-align:top}
-:root{color-scheme:dark}body{background:#090d0b;color:#d4ded7}header{background:radial-gradient(ellipse at 20% 0%,#233c25,#101712 65%);padding:52px 24px}.hero{max-width:1240px}.layout{max-width:1240px;grid-template-columns:210px minmax(0,1fr);gap:42px}nav{background:#101712;border-color:#26382b}nav a{padding:8px 4px}nav a:hover{color:#fff}h2{font-size:27px;margin-top:56px}main>p{max-width:78ch}.wave-grid,.enemy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}.wave-card,.enemy-card{background:#111914;border:1px solid #293c2d;border-radius:12px;padding:20px;min-width:0}.wave-card h3,.enemy-card h3{margin:0 0 12px;font-size:18px;color:#a1ff92}.wave-num{display:inline-block;font:700 12px system-ui;background:#263c28;color:#a1ff92;border-radius:5px;padding:5px 8px;margin-right:5px}.schedule{font-size:13px;line-height:1.8;background:#0a100c;border-radius:7px;padding:12px;overflow-wrap:anywhere;color:#b4d6b7}.wave-card p,.enemy-card p{font-size:15px;margin:12px 0 0}.wave-card:last-child{grid-column:1/-1;border-color:#648b55;background:linear-gradient(135deg,#19271a,#111914)}.enemy-card:last-child{border-color:#405943}a:focus-visible,select:focus-visible{outline:2px solid #a1ff92;outline-offset:4px}@media(max-width:850px){.layout{grid-template-columns:1fr;gap:20px}nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px 14px}nav strong{width:100%}}@media(max-width:540px){.wave-grid,.enemy-grid{grid-template-columns:1fr}.wave-card,.enemy-card{padding:16px}.layout{padding:24px 14px}.hero img{width:76px;height:76px}.lang{margin-left:0}h2{font-size:23px}}
-</style></head><body><header><div class="hero"><img alt="EvilWave logo" height="112" src="https://files.catbox.moe/03te83.png" width="112"/><div><h1>EvilWave</h1><p data-en="Official game documentation · Survive. Create. Share." data-ru="Официальная документация · Выживай. Создавай. Делись." data-zh="官方文档 · 生存、创作、分享。">Official game documentation · Survive. Create. Share.</p><p data-en="Created by Vidokl" data-ru="Создатель: Vidokl" data-zh="创作者：Vidokl">Created by Vidokl</p><a class="button" data-en="Play EvilWave" data-ru="Играть в EvilWave" data-zh="游玩 EvilWave" href="https://evilwave.xyz/">Play EvilWave</a></div><div class="lang"><label for="lang">Language / Язык / 语言</label><select id="lang"><option value="en">English</option><option value="ru">Русский</option><option value="zh">简体中文</option></select></div></div></header><div class="layout"><nav aria-label="Table of contents"><strong data-en="Documentation" data-ru="Документация" data-zh="文档">Documentation</strong><a data-en="About EvilWave" data-ru="Об игре" data-zh="游戏简介" href="#about-evilwave">About EvilWave</a><a data-en="Gameplay" data-ru="Игровой процесс" data-zh="玩法" href="#gameplay">Gameplay</a><a data-en="Official Campaign" data-ru="Кампания" data-zh="官方关卡" href="#official-campaign">Official Campaign</a><a data-en="Enemy Encyclopedia" data-ru="Энциклопедия врагов" data-zh="敌人百科" href="#enemy-encyclopedia">Enemy Encyclopedia</a><a data-en="Advanced Obstacles" data-ru="Продвинутые препятствия" data-zh="高级障碍" href="#advanced-obstacles">Advanced Obstacles</a><a data-en="Wave Editor" data-ru="Редактор волн" data-zh="波次编辑器" href="#wave-editor">Wave Editor</a><a data-en="Account Registration" data-ru="Регистрация" data-zh="账号注册" href="#account-registration">Account Registration</a><a data-en="Publishing Waves" data-ru="Публикация волн" data-zh="发布波次" href="#publishing-waves">Publishing Waves</a><a data-en="Community" data-ru="Сообщество" data-zh="社区" href="#community">Community</a><a data-en="Languages" data-ru="Языки" data-zh="语言" href="#languages">Languages</a><a data-en="Visual and Audio Design" data-ru="Графика и звук" data-zh="画面与音效" href="#visual-and-audio-design">Visual and Audio Design</a><a data-en="Why Play EvilWave?" data-ru="Почему стоит играть?" data-zh="游戏特色" href="#why-play-evilwave">Why Play EvilWave?</a><a data-en="Frequently Asked Questions" data-ru="Частые вопросы" data-zh="常见问题" href="#frequently-asked-questions">Frequently Asked Questions</a><a data-en="Official Links" data-ru="Официальные ссылки" data-zh="官方链接" href="#official-links">Official Links</a></nav><main><h2 data-en="About EvilWave" data-ru="Об игре" data-zh="游戏简介" id="about-evilwave">About EvilWave</h2>
-<p data-en="EvilWave is an indie browser-based pixel survival game. Guide a green character through an arena, avoiding enemies and obstacles rather than fighting them. The campaign contains 20 waves and a separate finale. A built-in editor and community sharing extend the game beyond the campaign." data-ru="EvilWave — браузерная пиксельная игра на выживание от Vidokl. Управляйте зелёным персонажем, избегая врагов и препятствий. Кампания состоит из 20 волн и отдельного финала. Редактор и сообщество расширяют игру." data-zh="EvilWave 是 Vidokl 创作的浏览器像素生存游戏。控制绿色角色躲避敌人和障碍。游戏包含 20 个正式波次及独立结局，并提供编辑器和社区。">EvilWave is an indie browser-based pixel survival game. Guide a green character through an arena, avoiding enemies and obstacles rather than fighting them. The campaign contains 20 waves and a separate finale. A built-in editor and community sharing extend the game beyond the campaign.</p>
-<h2 data-en="Gameplay" data-ru="Игровой процесс" data-zh="玩法" id="gameplay">Gameplay</h2>
-<p data-en="Survive until the timer expires. A standard wave lasts 22 seconds. Use the virtual joystick with touch or mouse input. Watch movement patterns, warnings and openings in walls. Retry failed waves or revisit completed campaign levels." data-ru="Выживайте до конца таймера. Обычная волна длится 22 секунды. Управляйте виртуальным джойстиком мышью или касанием. Следите за движением, предупреждениями и проходами в стенах. Можно повторять попытки и пройденные волны." data-zh="坚持到计时结束。普通波次持续 22 秒。使用鼠标或触屏操作虚拟摇杆，观察移动轨迹、预警和墙壁缺口。可以重试或重玩已完成的波次。">Survive until the timer expires. A standard wave lasts 22 seconds. Use the virtual joystick with touch or mouse input. Watch movement patterns, warnings and openings in walls. Retry failed waves or revisit completed campaign levels.</p>
-<h2 data-en="Official Campaign" data-ru="Кампания" data-zh="官方关卡" id="official-campaign">Official Campaign</h2><p data-en="Percentages indicate elapsed wave time (0% = start, 100% = end). Counts describe scheduled spawns, not simultaneous living enemies. Wall generator entries can produce multiple barriers." data-ru="Проценты показывают прошедшую долю времени волны. Количество означает запланированные появления, а не число одновременно живых врагов. Генератор стен может создавать несколько препятствий." data-zh="百分比表示波次已过去的时间比例。数量指计划生成次数，而非同时存在的敌人数量。墙壁生成器可产生多个障碍。">Percentages indicate elapsed wave time (0% = start, 100% = end). Counts describe scheduled spawns, not simultaneous living enemies. Wall generator entries can produce multiple barriers.</p><p data-en="For a standard 22-second wave, 25% corresponds to 5.5 seconds, 50% to 11 seconds and 75% to 16.5 seconds. These are spawn times, not guarantees that earlier enemies have disappeared." data-ru="Для обычной волны в 22 секунды отметки 25%, 50% и 75% соответствуют 5,5, 11 и 16,5 секунды. Это моменты появления, а не исчезновения предыдущих врагов." data-zh="对于 22 秒的标准波次，25%、50% 和 75% 分别对应 5.5、11 和 16.5 秒。这是生成时间，并不意味着先前敌人已经消失。">For a standard 22-second wave, 25% corresponds to 5.5 seconds, 50% to 11 seconds and 75% to 16.5 seconds. These are spawn times, not guarantees that earlier enemies have disappeared.</p>
-<div class="wave-grid"><article class="wave-card"><h3><span class="wave-num">1</span> BOUNCERS</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × bouncer<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 15%: 1 × bouncer; 45%: 1 × bouncer; 75%: 1 × bouncer</div><p data-en="Learn to read rebounds before additional Bouncers crowd the arena." data-ru="Учитесь предсказывать отскоки, пока новые Bouncer заполняют арену." data-zh="在更多 Bouncer 出现前练习预判反弹。">Learn to read rebounds before additional Bouncers crowd the arena.</p></article><article class="wave-card"><h3><span class="wave-num">2</span> CHASER</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 2 × bouncer<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 30%: 1 × chaser; 50%: 1 × bouncer; 70%: 1 × bouncer</div><p data-en="Keep moving to avoid Chasers while accounting for independent Bouncer trajectories." data-ru="Двигайтесь от Chaser, учитывая независимые траектории Bouncer." data-zh="躲避 Chaser，同时留意 Bouncer 的独立轨迹。">Keep moving to avoid Chasers while accounting for independent Bouncer trajectories.</p></article><article class="wave-card"><h3><span class="wave-num">3</span> SHOOTER</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × bouncer<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 25%: 1 × shooter; 50%: 1 × chaser; 75%: 1 × bouncer</div><p data-en="Combine projectile avoidance with movement away from pursuing enemies." data-ru="Совмещайте уклонение от снарядов и преследователей." data-zh="同时躲避弹丸和追踪敌人。">Combine projectile avoidance with movement away from pursuing enemies.</p></article><article class="wave-card"><h3><span class="wave-num">4</span> BOMBERS</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × bouncer<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 15%: 1 × bomber; 40%: 2 × bomber; 60%: 1 × bomber; 80%: 1 × bomber</div><p data-en="Track Bomber rebounds and leave room to avoid their explosions." data-ru="Следите за отскоками Bomber и оставляйте пространство для уклонения от взрывов." data-zh="留意 Bomber 的反弹并为躲避爆炸留出空间。">Track Bomber rebounds and leave room to avoid their explosions.</p></article><article class="wave-card"><h3><span class="wave-num">5</span> JUMPER</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × bouncer<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 20%: 1 × jumper; 40%: 1 × shooter; 60%: 1 × shooter</div><p data-en="Watch Jumper preparation and change position before the rapid jump; avoid Shooter fire." data-ru="Следите за подготовкой Jumper, меняйте позицию до прыжка и избегайте выстрелов Shooter." data-zh="观察 Jumper 蓄力，在跳跃前改变位置，并躲避 Shooter 的弹丸。">Watch Jumper preparation and change position before the rapid jump; avoid Shooter fire.</p></article><article class="wave-card"><h3><span class="wave-num">6</span> GUARD</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 2 × bouncer<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 20%: 1 × guard; 50%: 1 × shooter; 70%: 1 × jumper</div><p data-en="Find openings between Guard projectiles while other enemies restrict movement." data-ru="Ищите промежутки между снарядами Guard, учитывая остальных врагов." data-zh="在其他敌人限制移动时寻找 Guard 弹幕间隙。">Find openings between Guard projectiles while other enemies restrict movement.</p></article><article class="wave-card"><h3><span class="wave-num">7</span> TONGUE</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × bouncer, 1 × shooter<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 20%: 1 × tongue; 50%: 1 × bomber; 70%: 1 × bomber</div><p data-en="Read the Tongue thread and leave its travel path while avoiding Bombers and Shooter fire." data-ru="Уходите с траектории нити Tongue, избегая Bomber и выстрелов Shooter." data-zh="避开 Tongue 的细线路径，同时躲避 Bomber 和 Shooter 弹丸。">Read the Tongue thread and leave its travel path while avoiding Bombers and Shooter fire.</p></article><article class="wave-card"><h3><span class="wave-num">8</span> LASER</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 2 × bouncer<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 10%: 1 × laser; 20%: 1 × shooter; 30%: 1 × laser; 50%: 1 × laser; 50%: 1 × guard; 70%: 1 × laser; 90%: 1 × laser</div><p data-en="React to laser warnings without moving into other enemies or projectiles." data-ru="Реагируйте на предупреждения лазеров, не сталкиваясь с другими врагами." data-zh="响应激光预警，同时避开其他敌人和弹丸。">React to laser warnings without moving into other enemies or projectiles.</p></article><article class="wave-card"><h3><span class="wave-num">9</span> ON THE RUN</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × chaser, 2 × shooter<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 20%: 1 × jumper; 40%: 1 × tongue; 60%: 1 × shooter; 80%: 1 × tongue</div><p data-en="Continuous pursuit and ranged fire are combined with Jumper and Tongue movement." data-ru="Постоянное преследование и обстрел сочетаются с рывками Jumper и Tongue." data-zh="持续追踪和远程射击与 Jumper、Tongue 的快速移动结合。">Continuous pursuit and ranged fire are combined with Jumper and Tongue movement.</p></article><article class="wave-card"><h3><span class="wave-num">10</span> BOUNCER FLOOD</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 3 × bouncer<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 20%: 2 × bouncer; 40%: 1 × bouncer; 60%: 2 × bouncer; 80%: 1 × bouncer</div><p data-en="Increasing numbers of Bouncers make open space progressively harder to find." data-ru="Растущее число Bouncer постепенно сокращает свободное пространство." data-zh="不断增加的 Bouncer 使安全空间越来越难寻找。">Increasing numbers of Bouncers make open space progressively harder to find.</p></article><article class="wave-card"><h3><span class="wave-num">11</span> BOMBER CHAOS</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 2 × bomber<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 10%: 1 × bomber; 20%: 1 × bomber; 30%: 1 × bomber; 40%: 2 × bomber; 50%: 2 × bomber; 60%: 2 × bomber; 70%: 2 × bomber; 80%: 2 × bomber; 90%: 1 × bomber</div><p data-en="Repeated Bomber spawns create overlapping moving hazards and explosions." data-ru="Повторные появления Bomber создают множество движущихся угроз и взрывов." data-zh="持续生成的 Bomber 带来重叠的移动威胁和爆炸。">Repeated Bomber spawns create overlapping moving hazards and explosions.</p></article><article class="wave-card"><h3><span class="wave-num">12</span> SPIDER DANCE</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 2 × tongue<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 20%: 1 × tongue; 40%: 2 × tongue; 60%: 2 × tongue; 80%: 3 × tongue</div><p data-en="Multiple Tongue enemies create crossing travel routes; watch their threads rather than only their current positions." data-ru="Множество Tongue создают пересекающиеся траектории; следите за нитями, а не только за позициями врагов." data-zh="多个 Tongue 形成交叉移动路线，应关注细线而非仅关注敌人当前位置。">Multiple Tongue enemies create crossing travel routes; watch their threads rather than only their current positions.</p></article><article class="wave-card"><h3><span class="wave-num">13</span> SHOOTER PARTY</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 2 × shooter<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 20%: 2 × shooter; 50%: 2 × shooter; 70%: 2 × shooter</div><p data-en="Shooter projectiles accumulate from multiple directions; keep an escape route open." data-ru="Снаряды Shooter летят с разных направлений; оставляйте путь для отхода." data-zh="Shooter 弹丸来自多个方向，应保留可移动的路线。">Shooter projectiles accumulate from multiple directions; keep an escape route open.</p></article><article class="wave-card"><h3><span class="wave-num">14</span> BIG LASER</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 2 × bouncer, 1 × guard<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 1%: 1 × laser; 4%: 1 × laser; 7%: 1 × laser; 10%: 1 × laser; 13%: 1 × laser; 16%: 1 × laser; 19%: 1 × laser; 22%: 1 × laser; 25%: 1 × laser; 28%: 1 × laser; 31%: 1 × laser; 34%: 1 × laser; 37%: 1 × laser; 40%: 1 × laser; 43%: 1 × laser; 46%: 1 × laser; 49%: 1 × laser; 52%: 1 × laser; 55%: 1 × laser; 58%: 1 × laser; 61%: 1 × laser; 64%: 1 × laser; 67%: 1 × laser; 70%: 1 × laser; 73%: 1 × laser; 76%: 1 × laser; 79%: 1 × laser; 82%: 1 × laser; 85%: 1 × laser; 88%: 1 × laser; 91%: 1 × laser; 94%: 1 × laser; 97%: 1 × laser</div><p data-en="Frequent laser warnings demand quick repositioning while Bouncers and Guard remain threats." data-ru="Частые предупреждения лазеров требуют быстро менять позицию среди Bouncer и Guard." data-zh="频繁的激光预警要求快速换位，同时躲避 Bouncer 和 Guard。">Frequent laser warnings demand quick repositioning while Bouncers and Guard remain threats.</p></article><article class="wave-card"><h3><span class="wave-num">15</span> GATES</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × guard, 1 × shooter<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 20%: 1 × guard; 40%: 2 × shooter; 60%: 2 × guard; 80%: 1 × guard</div><p data-en="Navigate gaps between aimed and radial projectiles." data-ru="Проходите через промежутки между прицельными и радиальными снарядами." data-zh="穿过定向弹丸与放射弹幕之间的空隙。">Navigate gaps between aimed and radial projectiles.</p></article><article class="wave-card"><h3><span class="wave-num">16</span> SNAKE</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 2 × guard, 1 × shooter<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 10%: 1 × chaser; 13%: 1 × laser; 30%: 1 × snake; 33%: 1 × laser; 36%: 1 × laser; 39%: 1 × laser; 50%: 1 × snake; 65%: 1 × laser; 68%: 1 × laser; 71%: 1 × laser; 85%: 1 × laser; 88%: 1 × laser; 91%: 1 × laser</div><p data-en="Account for the full length of Snake, not just its leading segment, while avoiding the other hazards." data-ru="Учитывайте всю длину Snake, а не только голову, и избегайте остальных угроз." data-zh="注意 Snake 的完整身体，而不仅是头部，同时躲避其他威胁。">Account for the full length of Snake, not just its leading segment, while avoiding the other hazards.</p></article><article class="wave-card"><h3><span class="wave-num">17</span> SPLITER</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × splitter<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 20%: 1 × splitter; 40%: 1 × splitter; 60%: 1 × splitter; 80%: 1 × splitter</div><p data-en="Splitter collisions create smaller enemies, so safe routes change as the population grows." data-ru="Splitter при столкновениях делятся, поэтому безопасные маршруты меняются с ростом числа врагов." data-zh="Splitter 碰撞后分裂，敌人增加时安全路线随之变化。">Splitter collisions create smaller enemies, so safe routes change as the population grows.</p></article><article class="wave-card"><h3><span class="wave-num">18</span> WALL</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × guard, 1 × splitter<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 10%: 1 × custom-wall; 20%: 1 × bouncer; 30%: 1 × double-gate; 40%: 1 × tongue; 50%: 1 × wall; 60%: 1 × guard; 70%: 1 × wall; 80%: 1 × double-gate; 90%: 1 × custom-wall</div><p data-en="Moving wall openings restrict routes while enemies and projectiles remain active." data-ru="Проходы движущихся стен ограничивают маршруты на фоне активных врагов и снарядов." data-zh="移动墙的缺口限制路线，同时敌人和弹丸仍在活动。">Moving wall openings restrict routes while enemies and projectiles remain active.</p></article><article class="wave-card"><h3><span class="wave-num">19</span> MEMORY</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: —<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 1%: 1 × custom-wall; 5%: 1 × custom-wall; 10%: 1 × custom-wall; 15%: 1 × custom-wall; 20%: 1 × custom-wall; 23%: 1 × custom-wall; 26%: 1 × custom-wall; 29%: 1 × custom-wall; 35%: 1 × double-gate; 35%: 1 × laser; 40%: 1 × double-gate; 40%: 1 × laser; 40%: 2 × guard; 43%: 1 × laser; 46%: 1 × laser; 49%: 1 × laser; 52%: 1 × laser; 55%: 1 × laser; 58%: 1 × laser; 61%: 1 × laser; 64%: 1 × laser; 67%: 1 × laser; 70%: 1 × laser; 73%: 1 × laser; 76%: 1 × laser; 79%: 1 × laser; 82%: 1 × laser; 85%: 1 × laser; 88%: 1 × laser; 91%: 1 × laser; 94%: 1 × laser; 97%: 1 × laser</div><p data-en="Read the sequence of wall openings and anticipate the next required position." data-ru="Запоминайте последовательность проходов и заранее готовьтесь к следующей позиции." data-zh="观察墙体缺口的顺序并提前准备下一个位置。">Read the sequence of wall openings and anticipate the next required position.</p></article><article class="wave-card"><h3><span class="wave-num">20</span> WAVE</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: 1 × laser<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 3%: 1 × laser; 6%: 1 × laser; 9%: 1 × laser; 12%: 1 × laser; 15%: 1 × laser; 18%: 1 × laser; 20%: 1 × custom-wall; 20%: 1 × custom-wall; 21%: 1 × laser; 23%: 1 × custom-wall; 23%: 1 × custom-wall; 24%: 1 × laser; 25%: 1 × double-gate; 27%: 1 × laser; 30%: 1 × double-gate; 30%: 1 × laser; 33%: 1 × laser; 35%: 1 × double-gate; 36%: 1 × laser; 39%: 1 × laser; 40%: 1 × double-gate; 42%: 1 × laser; 45%: 1 × double-gate; 45%: 1 × laser; 55%: 1 × zigzag; 60%: 1 × laser; 60%: 1 × jumper; 60%: 2 × bouncer; 63%: 1 × laser; 66%: 1 × laser; 69%: 1 × laser; 72%: 1 × laser; 75%: 1 × laser; 78%: 1 × laser; 81%: 1 × laser; 84%: 1 × laser; 87%: 1 × laser; 90%: 1 × laser; 93%: 1 × laser; 96%: 1 × laser; 99%: 1 × laser</div><p data-en="Follow successive laser warnings and the remaining scheduled hazards until the final campaign timer ends." data-ru="Следите за последовательными предупреждениями лазеров и остальными угрозами до конца таймера кампании." data-zh="跟随连续激光预警并躲避其余障碍，直到最终计时结束。">Follow successive laser warnings and the remaining scheduled hazards until the final campaign timer ends.</p></article><article class="wave-card"><h3><span class="wave-num">Finale</span> THE END</h3><div class="schedule"><b data-en="Start" data-label="start" data-ru="Старт" data-zh="开始">Start</b>: —<br/><b data-en="During" data-label="during" data-ru="В процессе" data-zh="期间">During</b>: 1%: 1 × heart; 10%: 1 × custom-wall; 30%: 1 × custom-wall; 40%: 1 × custom-wall; 50%: 1 × custom-wall; 60%: 1 × custom-wall; 65%: 1 × custom-wall; 70%: 1 × custom-wall; 75%: 1 × custom-wall; 80%: 1 × custom-wall</div><p data-en="Heart is a special wall attack in THE END. A massive formation of horizontal walls descends very slowly from the top of the arena. A heart-shaped cutout in its center is decorative, not a route the player needs to follow. By the end of the wave the leading wall reaches the bottom edge. Avoid the other moving walls and finish pressed against the bottom boundary of the arena." data-ru="Heart — особая атака стенами в THE END. Огромная конструкция из горизонтальных стен очень медленно спускается сверху. Вырезанное в центре сердце служит украшением, а не маршрутом для игрока. К концу волны передняя стена доходит до нижнего края. Уклоняйтесь от остальных стен и к финалу прижмитесь вплотную к нижней границе поля." data-zh="Heart 是 THE END 中的特殊墙体攻击。巨大的水平墙体结构从场地顶部缓慢下降。中央的心形镂空仅用于装饰，并非玩家需要穿行的路线。波次结束时，前缘墙体抵达底边。避开其他移动墙体，并在最后紧贴场地底部边界。">Heart is a special wall attack in THE END. A massive formation of horizontal walls descends very slowly from the top of the arena. A heart-shaped cutout in its center is decorative, not a route the player needs to follow. By the end of the wave the leading wall reaches the bottom edge. Avoid the other moving walls and finish pressed against the bottom boundary of the arena.</p></article></div>
-<h2 data-en="Enemy Encyclopedia" data-ru="Энциклопедия врагов" data-zh="敌人百科" id="enemy-encyclopedia">Enemy Encyclopedia</h2><div class="enemy-grid"><article class="enemy-card"><h3>Bouncer</h3><p data-en="Rebounds from arena boundaries; moves continuously in a straight line between rebounds." data-ru="Движется по прямой и отражается от границ арены." data-zh="沿直线移动并在边界反弹。">Rebounds from arena boundaries; moves continuously in a straight line between rebounds.</p><p data-en="Its direction changes at the arena boundary, so its future path can be estimated from its current movement." data-ru="Направление меняется на границе арены, поэтому будущую траекторию можно оценить по текущему движению." data-zh="它在场地边界改变方向，可根据当前移动预判路线。">Its direction changes at the arena boundary, so its future path can be estimated from its current movement.</p></article><article class="enemy-card"><h3>Chaser</h3><p data-en="Continuously pursues the player." data-ru="Непрерывно преследует игрока." data-zh="持续追踪玩家。">Continuously pursues the player.</p><p data-en="Unlike Bouncer, its movement responds to the player position. Avoid letting it force you into another hazard." data-ru="В отличие от Bouncer, реагирует на позицию игрока. Не позволяйте ему загнать вас в другую угрозу." data-zh="与 Bouncer 不同，它会根据玩家位置移动。避免被逼入其他障碍。">Unlike Bouncer, its movement responds to the player position. Avoid letting it force you into another hazard.</p></article><article class="enemy-card"><h3>Shooter</h3><p data-en="Spawns at an arena edge and fires aimed projectiles every 1.6 seconds after its initial delay." data-ru="Появляется у края арены и после начальной задержки стреляет в игрока каждые 1,6 секунды." data-zh="在场地边缘生成，初始延迟后每 1.6 秒向玩家发射弹丸。">Spawns at an arena edge and fires aimed projectiles every 1.6 seconds after its initial delay.</p></article><article class="enemy-card"><h3>Bomber</h3><p data-en="Rebounds and explodes after two or three boundary collisions." data-ru="Отражается от границ и взрывается после двух или трёх столкновений с ними." data-zh="反弹两到三次后爆炸。">Rebounds and explodes after two or three boundary collisions.</p></article><article class="enemy-card"><h3>Jumper</h3><p data-en="Charges for 0.4 seconds before a rapid jump." data-ru="Готовится 0,4 секунды перед быстрым прыжком." data-zh="蓄力 0.4 秒后快速跳跃。">Charges for 0.4 seconds before a rapid jump.</p></article><article class="enemy-card"><h3>Tongue</h3><p data-en="Tongue is a mobile enemy that aims, then launches a thin, thread-like tongue until it reaches the first wall in its path. The enemy itself rapidly travels along that route toward the wall. If Tongue collides with the player during this movement, the attempt ends. It does not pull the player toward itself. Watch the thread and move away from the projected travel path." data-ru="Tongue прицеливается и выпускает тонкий язык, похожий на нить, до первой стены на его пути. Затем сам противник быстро перемещается вдоль этой нити к стене. Столкновение с игроком приводит к проигрышу. Игрока он не притягивает. Следите за нитью и уходите с траектории движения." data-zh="Tongue 瞄准后射出细线状的舌头，直到碰到路径上的第一面墙。敌人自身沿这条路线快速移动至墙边，若撞到玩家则挑战失败。它不会拉动玩家。注意细线并避开移动路线。">Tongue is a mobile enemy that aims, then launches a thin, thread-like tongue until it reaches the first wall in its path. The enemy itself rapidly travels along that route toward the wall. If Tongue collides with the player during this movement, the attempt ends. It does not pull the player toward itself. Watch the thread and move away from the projected travel path.</p></article><article class="enemy-card"><h3>Guard</h3><p data-en="Releases six radial projectiles every two seconds after its initial delay." data-ru="После начальной задержки выпускает шесть снарядов по кругу каждые две секунды." data-zh="初始延迟后每两秒向六个方向发射弹丸。">Releases six radial projectiles every two seconds after its initial delay.</p><p data-en="Its radial pattern makes the spaces between projectiles important; moving directly away is not always sufficient." data-ru="Важны промежутки между радиальными снарядами; простого движения от врага не всегда достаточно." data-zh="放射弹幕之间的空隙很重要，仅远离敌人并不总是足够。">Its radial pattern makes the spaces between projectiles important; moving directly away is not always sufficient.</p></article><article class="enemy-card"><h3>Laser</h3><p data-en="One-use horizontal or vertical hazard; warns for 1.2 seconds and activates for 0.5 seconds. Orientation favors the less represented direction among active lasers." data-ru="Одноразовый горизонтальный или вертикальный лазер: предупреждение 1,2 с, действие 0,5 с. Предпочитает менее представленное направление среди активных лазеров." data-zh="一次性水平或垂直激光，预警 1.2 秒，持续 0.5 秒，优先选择当前较少的方向。">One-use horizontal or vertical hazard; warns for 1.2 seconds and activates for 0.5 seconds. Orientation favors the less represented direction among active lasers.</p></article><article class="enemy-card"><h3>Snake</h3><p data-en="Four segments follow the bouncing leading segment." data-ru="Четыре сегмента следуют за отражающейся головой." data-zh="四个节段跟随反弹的头部。">Four segments follow the bouncing leading segment.</p><p data-en="The trailing body remains a hazard even after the leading segment has passed." data-ru="Хвост остаётся препятствием даже после прохождения головы." data-zh="头部经过后，后续身体仍是障碍。">The trailing body remains a hazard even after the leading segment has passed.</p></article><article class="enemy-card"><h3>Splitter</h3><p data-en="Splits into two smaller enemies on a boundary collision, up to two generations of splitting." data-ru="При столкновении с границей делится на двух меньших врагов, максимум два поколения деления." data-zh="撞到边界时分裂成两个较小敌人，最多分裂两代。">Splits into two smaller enemies on a boundary collision, up to two generations of splitting.</p><p data-en="A route that was open before a split may become occupied by the new smaller enemies." data-ru="Свободный до деления маршрут может оказаться занят новыми врагами." data-zh="分裂前畅通的路线可能被新生成的小敌人占据。">A route that was open before a split may become occupied by the new smaller enemies.</p></article></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<h2 data-en="Advanced Obstacles" data-ru="Продвинутые препятствия" data-zh="高级障碍" id="advanced-obstacles">Advanced Obstacles</h2><div class="enemy-grid"><article class="enemy-card"><h3>Wall</h3><p data-en="Moving barrier with an opening." data-ru="Движущаяся стена с проходом." data-zh="带缺口的移动墙。">Moving barrier with an opening.</p></article><article class="enemy-card"><h3>Custom Wall</h3><p data-en="Configurable direction, speed and opening." data-ru="Настраиваемое направление, скорость и проход." data-zh="可配置方向、速度和缺口。">Configurable direction, speed and opening.</p></article><article class="enemy-card"><h3>Zigzag</h3><p data-en="Moving openings with linear, sinusoidal, mirrored or sawtooth patterns." data-ru="Проходы движутся по линейной, синусоидальной, зеркальной или пилообразной схеме." data-zh="缺口按线性、正弦、镜像或锯齿模式移动。">Moving openings with linear, sinusoidal, mirrored or sawtooth patterns.</p></article><article class="enemy-card"><h3>Double Gate</h3><p data-en="Barriers from opposite sides." data-ru="Стены с противоположных сторон." data-zh="从相对两侧生成墙壁。">Barriers from opposite sides.</p></article><article class="enemy-card"><h3>Elevator</h3><p data-en="Wall sequences with alternating directions and flow patterns." data-ru="Последовательности стен с чередованием направлений." data-zh="方向交替的墙壁序列。">Wall sequences with alternating directions and flow patterns.</p></article><article class="enemy-card"><h3>Crosshair</h3><p data-en="Intersecting horizontal and vertical barriers." data-ru="Пересекающиеся горизонтальные и вертикальные стены." data-zh="交叉的水平和垂直墙壁。">Intersecting horizontal and vertical barriers.</p></article><article class="enemy-card"><h3>Heart</h3><p data-en="Heart is a special wall attack in THE END. A massive formation of horizontal walls descends very slowly from the top of the arena. A heart-shaped cutout in its center is decorative, not a route the player needs to follow. By the end of the wave the leading wall reaches the bottom edge. Avoid the other moving walls and finish pressed against the bottom boundary of the arena." data-ru="Heart — особая атака стенами в THE END. Огромная конструкция из горизонтальных стен очень медленно спускается сверху. Вырезанное в центре сердце служит украшением, а не маршрутом для игрока. К концу волны передняя стена доходит до нижнего края. Уклоняйтесь от остальных стен и к финалу прижмитесь вплотную к нижней границе поля." data-zh="Heart 是 THE END 中的特殊墙体攻击。巨大的水平墙体结构从场地顶部缓慢下降。中央的心形镂空仅用于装饰，并非玩家需要穿行的路线。波次结束时，前缘墙体抵达底边。避开其他移动墙体，并在最后紧贴场地底部边界。">Heart is a special wall attack in THE END. A massive formation of horizontal walls descends very slowly from the top of the arena. A heart-shaped cutout in its center is decorative, not a route the player needs to follow. By the end of the wave the leading wall reaches the bottom edge. Avoid the other moving walls and finish pressed against the bottom boundary of the arena.</p></article></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<h2 data-en="Wave Editor" data-ru="Редактор волн" data-zh="波次编辑器" id="wave-editor">Wave Editor</h2>
-<p data-en="Open the pencil icon, press plus, name your wave and add enemies or obstacles. Configure initial enemies and timed spawns. Advanced walls support direction, opening width and position, speed, intervals, warnings, delays, seeds and pattern cycles. The editor supports up to 50 custom waves. Preview mode allows pausing and restarting; actual playtesting is required for publication." data-ru="Откройте редактор значком карандаша, нажмите плюс, назовите волну и добавьте врагов. Настройте начальные и отложенные появления, направление стен, ширину проходов, скорость, интервалы и предупреждения. До 50 волн. Предпросмотр можно остановить и перезапустить; для публикации необходимо пройти волну." data-zh="点击铅笔图标打开编辑器，点击加号，命名波次并添加敌人。设置初始及定时生成、墙壁方向、缺口宽度、速度、间隔和预警。最多 50 个波次。预览可暂停和重启；发布前必须实际通关。">Open the pencil icon, press plus, name your wave and add enemies or obstacles. Configure initial enemies and timed spawns. Advanced walls support direction, opening width and position, speed, intervals, warnings, delays, seeds and pattern cycles. The editor supports up to 50 custom waves. Preview mode allows pausing and restarting; actual playtesting is required for publication.</p>
-<h2 data-en="Account Registration" data-ru="Регистрация" data-zh="账号注册" id="account-registration">Account Registration</h2>
-<ol>
-<li data-en="Open the game and select Registration." data-ru="Откройте игру и выберите регистрацию." data-zh="打开游戏并选择注册。">Open the game and select Registration.</li>
-<li data-en="Enter an email address and verify it using the six-digit code." data-ru="Введите email и шестизначный код подтверждения." data-zh="输入邮箱和六位验证码。">Enter an email address and verify it using the six-digit code.</li>
-<li data-en="Choose a nickname (3–20 characters) and password (8–128 characters)." data-ru="Выберите ник (3–20 символов) и пароль (8–128 символов)." data-zh="设置昵称（3–20 字符）和密码（8–128 字符）。">Choose a nickname (3–20 characters) and password (8–128 characters).</li>
-<li data-en="Confirm registration." data-ru="Подтвердите регистрацию." data-zh="确认注册。">Confirm registration.</li>
-</ol>
-<p data-en="Log in with your email and password. Guest players can play the campaign and create local waves. Accounts enable cloud synchronization, publication and community voting. Never share your password or verification code." data-ru="Вход по email и паролю. Гости могут играть и создавать локальные волны. Аккаунт нужен для синхронизации, публикации и голосования. Не передавайте пароль или код." data-zh="使用邮箱和密码登录。访客可游玩并创建本地波次。同步、发布和投票需要账号。不要分享密码或验证码。">Log in with your email and password. Guest players can play the campaign and create local waves. Accounts enable cloud synchronization, publication and community voting. Never share your password or verification code.</p>
-<h2 data-en="Publishing Waves" data-ru="Публикация волн" data-zh="发布波次" id="publishing-waves">Publishing Waves</h2>
-<ol>
-<li data-en="Sign in and create or select a wave containing at least one enemy or obstacle." data-ru="Войдите и создайте или выберите непустую волну." data-zh="登录并创建或选择非空波次。">Sign in and create or select a wave containing at least one enemy or obstacle.</li>
-<li data-en="Play and successfully complete the wave." data-ru="Успешно пройдите волну." data-zh="实际通关。">Play and successfully complete the wave.</li>
-<li data-en="Return to the editor and press Publish while online and synchronized." data-ru="Вернитесь в редактор и нажмите Publish при наличии соединения и синхронизации." data-zh="返回编辑器，在联网并同步后点击 Publish。">Return to the editor and press Publish while online and synchronized.</li>
-</ol>
-<p data-en="Published waves appear in Community. Modified waves must be completed again before publishing updates. Unpublish removes a wave from public availability." data-ru="Опубликованные волны появляются в сообществе. Изменённую волну нужно пройти заново. Unpublish снимает публикацию." data-zh="发布的波次会出现在社区。修改后须重新通关。Unpublish 可取消发布。">Published waves appear in Community. Modified waves must be completed again before publishing updates. Unpublish removes a wave from public availability.</p>
-<h2 data-en="Community" data-ru="Сообщество" data-zh="社区" id="community">Community</h2>
-<p data-en="Open the globe icon to browse player-created waves, see creators and ratings, and play challenges. Registered players can add, change or remove likes and dislikes. Creator profiles display accumulated likes." data-ru="Откройте значок глобуса, чтобы просматривать волны, авторов и оценки. Зарегистрированные игроки могут менять и удалять лайки и дизлайки. В профиле отображаются накопленные лайки." data-zh="点击地球图标浏览波次、作者和评分。注册玩家可添加、更改或取消赞与踩。个人资料显示累计点赞。">Open the globe icon to browse player-created waves, see creators and ratings, and play challenges. Registered players can add, change or remove likes and dislikes. Creator profiles display accumulated likes.</p>
-<h2 data-en="Languages" data-ru="Языки" data-zh="语言" id="languages">Languages</h2>
-<p data-en="English is the primary language. Russian and Simplified Chinese are available through the animated language selector. Preferences are saved locally. Enemy and wave names remain unchanged." data-ru="Основной язык — английский. Русский и упрощённый китайский доступны в меню языка. Выбор сохраняется. Названия врагов и волн не переводятся." data-zh="英语为默认语言，可切换俄语和简体中文。语言选择会保存。敌人和波次名称保持原样。">English is the primary language. Russian and Simplified Chinese are available through the animated language selector. Preferences are saved locally. Enemy and wave names remain unchanged.</p>
-<h2 data-en="Visual and Audio Design" data-ru="Графика и звук" data-zh="画面与音效" id="visual-and-audio-design">Visual and Audio Design</h2>
-<p data-en="Dark backgrounds, green interface elements, pixel characters, distinct enemy colors, particles, attack warnings and synthesized electronic sounds define the game's retro-inspired style." data-ru="Тёмный фон, зелёный интерфейс, пиксельные персонажи, частицы, предупреждения и электронные звуки формируют ретро-стиль." data-zh="深色背景、绿色界面、像素角色、粒子效果、预警和电子音效构成复古风格。">Dark backgrounds, green interface elements, pixel characters, distinct enemy colors, particles, attack warnings and synthesized electronic sounds define the game's retro-inspired style.</p>
-<h2 data-en="Why Play EvilWave?" data-ru="Почему стоит играть?" data-zh="游戏特色" id="why-play-evilwave">Why Play EvilWave?</h2>
-<p data-en="Short attempts make retries convenient. Simple movement controls combine with increasingly varied challenges. The editor enables creative experimentation, and community waves provide additional content without installing a separate application." data-ru="Короткие попытки, простое управление и разнообразные испытания. Редактор позволяет экспериментировать, а сообщество добавляет новые уровни без установки приложения." data-zh="短时挑战、简单操作和多样玩法。编辑器支持自由创作，社区提供更多关卡，无需安装应用。">Short attempts make retries convenient. Simple movement controls combine with increasingly varied challenges. The editor enables creative experimentation, and community waves provide additional content without installing a separate application.</p>
-<h2 data-en="Frequently Asked Questions" data-ru="Частые вопросы" data-zh="常见问题" id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 data-en="Is registration required?" data-ru="Нужна ли регистрация?" data-zh="需要注册吗？">Is registration required?</h3>
-<p data-en="No for campaign play and local creation; yes for publishing and voting." data-ru="Нет для кампании и локального редактора; да для публикации и голосования." data-zh="战役和本地编辑无需注册；发布和投票需要注册。">No for campaign play and local creation; yes for publishing and voting.</p>
-<h3 data-en="How many waves are there?" data-ru="Сколько волн?" data-zh="有多少波次？">How many waves are there?</h3>
-<p data-en="20 campaign waves and the separate THE END finale." data-ru="20 волн и отдельный финал THE END." data-zh="20 个波次及独立结局 THE END。">20 campaign waves and the separate THE END finale.</p>
-<h3 data-en="Why is Publish unavailable?" data-ru="Почему недоступна публикация?" data-zh="为什么无法发布？">Why is Publish unavailable?</h3>
-<p data-en="Check completion, enemy content, account status, connectivity and synchronization." data-ru="Проверьте прохождение, наличие врагов, аккаунт, соединение и синхронизацию." data-zh="检查通关状态、敌人配置、账号、网络和同步。">Check completion, enemy content, account status, connectivity and synchronization.</p>
-<h3 data-en="Can I play on mobile?" data-ru="Можно играть на телефоне?" data-zh="可以在手机上玩吗？">Can I play on mobile?</h3>
-<p data-en="The virtual joystick supports touch input." data-ru="Виртуальный джойстик поддерживает касания." data-zh="虚拟摇杆支持触屏。">The virtual joystick supports touch input.</p>
-<h3 data-en="Where can I play?" data-ru="Где играть?" data-zh="在哪里玩？">Where can I play?</h3>
-<p data-en='&lt;a href="https://evilwave.xyz/"&gt;evilwave.xyz&lt;/a&gt;.' data-ru="Играть: evilwave.xyz." data-zh="游戏地址：evilwave.xyz。"><a href="https://evilwave.xyz/">evilwave.xyz</a>.</p>
-<h2 data-en="Official Links" data-ru="Официальные ссылки" data-zh="官方链接" id="official-links">Official Links</h2>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EvilWave — Official Game Documentation</title><meta name="description" content="Official EvilWave survival game guide: 20 campaign waves, finale, 18 enemy types, Missile settings, wave editor and community levels."><meta name="robots" content="index,follow"><meta name="theme-color" content="#0a0f0a"><link rel="canonical" href="https://evilwave.xyz/info/"><link rel="icon" href="https://files.catbox.moe/03te83.png"><meta property="og:type" content="website"><meta property="og:site_name" content="EvilWave"><meta property="og:title" content="EvilWave — Official Game Documentation"><meta property="og:description" content="Campaign, enemies, Missile, wave editor and community guide."><meta property="og:url" content="https://evilwave.xyz/info/"><meta property="og:image" content="https://files.catbox.moe/03te83.png"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "@id": "https://evilwave.xyz/#game", "name": "EvilWave", "url": "https://evilwave.xyz/", "description": "Retro pixel-art browser survival game with 20 waves, finale, custom wave editor and community levels.", "genre": ["Survival", "Arcade", "Bullet hell"], "gamePlatform": "Web browser", "inLanguage": ["en", "ru", "zh-CN"], "author": {"@type": "Person", "name": "Vidokl"}, "image": "https://files.catbox.moe/03te83.png"}, {"@type": "WebPage", "@id": "https://evilwave.xyz/info/#page", "url": "https://evilwave.xyz/info/", "name": "EvilWave \u2014 Official Game Documentation", "inLanguage": "en", "mainEntity": {"@id": "https://evilwave.xyz/#game"}}]}</script><style>html{scroll-behavior:smooth}body{margin:0;background:#0a0f0a;color:#d8e8d8;font:16px/1.65 system-ui,sans-serif}main,header,footer{max-width:1050px;margin:auto;padding:24px}header{border-bottom:1px solid #365b36}a{color:#79ef79}h1,h2,h3{color:#8aff8a;line-height:1.25}h2{margin-top:2.5em;border-bottom:1px solid #365b36;padding-bottom:.4em}h3{margin-top:2em}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;border:1px solid #365036;text-align:left;overflow-wrap:anywhere}th{background:#213321}tr:nth-child(even){background:#142014}code{color:#b5f5b5}pre{background:#142014;padding:16px;overflow:auto}img{max-width:100%}.table-wrap{overflow-x:auto}a:focus-visible{outline:2px solid white}@media(max-width:600px){main,header,footer{padding:14px}table{min-width:460px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body><header><a href="https://evilwave.xyz/">EvilWave / Play game</a></header><main><h1 id="evilwave--official-game-documentation">EvilWave — Official Game
+Documentation</h1>
+<p><a href="https://evilwave.xyz/"><img
+src="https://img.shields.io/badge/Play-evilwave.xyz-5aff5a"
+alt="Play EvilWave" /></a> <a href="https://evilwave.xyz/info/"><img
+src="https://img.shields.io/badge/Docs-Official-5aff5a"
+alt="Documentation" /></a> <a href="https://evilwave.xyz/"><img
+src="https://img.shields.io/badge/Platform-Web-303830"
+alt="Platform" /></a></p>
+<p><strong>EvilWave</strong> is a retro pixel-art browser survival game
+by Vidokl. Move a small green character through an arena, avoid hazards
+and survive timed waves. The game emphasizes movement rather than
+attacking enemies. It includes a campaign, a finale, a custom wave
+editor and a community publishing system.</p>
 <ul>
-<li><a data-en="Play EvilWave" data-ru="Играть в EvilWave" data-zh="游玩 EvilWave" href="https://evilwave.xyz/">Play EvilWave</a></li>
-<li><a data-en="Official GitHub documentation" data-ru="Официальная документация GitHub" data-zh="GitHub 官方文档" href="https://github.com/Osdahs/EvilWave-Survival-Documentation">Official GitHub documentation</a></li>
+<li><a href="https://evilwave.xyz/">Play the game</a></li>
+<li><a href="https://evilwave.xyz/info/">Official information</a></li>
+<li><a
+href="https://osdahs.github.io/EvilWave-Survival-Documentation/">GitHub
+documentation</a></li>
 </ul>
-<p data-en="Game features may change with updates." data-ru="Функции игры могут меняться с обновлениями." data-zh="游戏功能可能随更新变化。">Game features may change with updates.</p>
-</main></div><footer>EvilWave · <a href="https://evilwave.xyz/">Official game</a></footer><script>const sel=document.querySelector('#lang');function apply(l){document.documentElement.lang=l==='zh'?'zh-CN':l;document.querySelectorAll('[data-en]').forEach(e=>{if(l==='en')e.innerHTML=e.dataset.en;else e.textContent=e.dataset[l]});sel.value=l;try{localStorage.setItem('evilwave-doc-lang',l)}catch(e){}}sel.addEventListener('change',()=>apply(sel.value));try{let l=localStorage.getItem('evilwave-doc-lang');if(['en','ru','zh'].includes(l))apply(l)}catch(e){}</script></body></html>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#gameplay">Gameplay</a></li>
+<li><a href="#enemy-encyclopedia">Enemy encyclopedia</a></li>
+<li><a href="#advanced-editor-parameters">Advanced editor
+parameters</a></li>
+<li><a href="#missile">Missile</a></li>
+<li><a href="#wave-editor">Wave editor</a></li>
+<li><a href="#accounts-and-community">Accounts and community</a></li>
+<li><a href="#campaign-reference">Campaign reference</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+<h2 id="gameplay">Gameplay</h2>
+<p>The canvas is 260 × 260 pixels, with a retro green console aesthetic,
+scanlines, pixel sprites and synthesized sound effects. The layout
+adapts to portrait and landscape screens. Drag the on-screen joystick
+with touch or a pointer to move and start the wave. Each ordinary wave
+lasts 22 seconds of active play; survive until the timer ends.
+Collisions with hazards cause defeat. The
+campaign contains 20 numbered waves and a finale named THE END.
+Cleared waves and the next unlocked wave are selectable; progress is
+stored locally. The editor and community controls become available after
+campaign progress. English is the default language; Russian and
+Simplified Chinese are selectable and the choice is saved locally.</p>
+<h2 id="enemy-encyclopedia">Enemy encyclopedia</h2>
+<p>There are 18 selectable types: 11 standard types and seven
+configurable types. Names below are the editor identifiers.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>bouncer</code></td>
+<td>Moves in a straight line and reflects at arena boundaries.</td>
+</tr>
+<tr class="even">
+<td><code>chaser</code></td>
+<td>Continuously follows the player.</td>
+</tr>
+<tr class="odd">
+<td><code>shooter</code></td>
+<td>Stationary enemy near an edge; fires aimed projectiles, normally
+every 1.6 seconds.</td>
+</tr>
+<tr class="even">
+<td><code>bomber</code></td>
+<td>Bounces two or three times before bursting into projectiles.</td>
+</tr>
+<tr class="odd">
+<td><code>jumper</code></td>
+<td>Charges, then jumps toward a predicted player position; charge 0.4
+s, jump 0.16 s.</td>
+</tr>
+<tr class="even">
+<td><code>tongue</code></td>
+<td>Aims and extends a tether, then moves along it.</td>
+</tr>
+<tr class="odd">
+<td><code>guard</code></td>
+<td>Emits six radial projectiles every two seconds after its initial
+delay.</td>
+</tr>
+<tr class="even">
+<td><code>laser</code></td>
+<td>Warns for 1.2 s and activates for 0.5 s; balances horizontal and
+vertical active beams and avoids nearby duplicates where possible.</td>
+</tr>
+<tr class="odd">
+<td><code>snake</code></td>
+<td>Bouncing segmented enemy with a trailing path and four collision
+segments.</td>
+</tr>
+<tr class="even">
+<td><code>splitter</code></td>
+<td>Splits into two smaller enemies on boundary collisions, up to two
+generations.</td>
+</tr>
+<tr class="odd">
+<td><code>wall</code></td>
+<td>Sweeping wall with a passage and a warning phase.</td>
+</tr>
+<tr class="even">
+<td><code>custom-wall</code></td>
+<td>Configurable wall sequence.</td>
+</tr>
+<tr class="odd">
+<td><code>zigzag</code></td>
+<td>Wall sequence with a changing passage position.</td>
+</tr>
+<tr class="even">
+<td><code>double-gate</code></td>
+<td>Paired gates with configurable axis and delay.</td>
+</tr>
+<tr class="odd">
+<td><code>elevator</code></td>
+<td>Configurable wall flow, alternating by default.</td>
+</tr>
+<tr class="even">
+<td><code>crosshair</code></td>
+<td>Crossing wall patterns with independently positioned passages.</td>
+</tr>
+<tr class="odd">
+<td><code>heart</code></td>
+<td>Heart-shaped visual cutout formed by wall segments; not a guaranteed
+safe passage.</td>
+</tr>
+<tr class="even">
+<td><code>missile</code></td>
+<td>Straight-moving rocket sprite with a trailing stream of red game
+projectiles.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="advanced-editor-parameters">Advanced editor parameters</h2>
+<p>The following parameters apply to the six configurable wall patterns,
+not to Missile. Values are normalized by the client.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Range / options</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>duration</code></td>
+<td>0–22 s</td>
+<td>0; zigzag/elevator 4.55</td>
+</tr>
+<tr class="even">
+<td><code>interval</code></td>
+<td>0.05–5 s</td>
+<td>0.65</td>
+</tr>
+<tr class="odd">
+<td><code>gap</code></td>
+<td>10–70%</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td><code>speed</code></td>
+<td>1–250%</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td><code>warn</code></td>
+<td>0–3 s</td>
+<td>0.5</td>
+</tr>
+<tr class="even">
+<td><code>side</code></td>
+<td>0 left, 1 right, 2 top, 3 bottom</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><code>axis</code></td>
+<td>0 left/right, 1 top/bottom</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>mode</code></td>
+<td>0 abrupt, 1 linear, 2 sine, 3 mirrored, 4 sawtooth</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><code>cycles</code></td>
+<td>1–50 round trips</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><code>edge</code></td>
+<td>0 legacy center, 1 edge-to-edge</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>seed</code></td>
+<td>0–999999; zero means random</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>flip</code></td>
+<td>0 no, 1 yes</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>flow</code></td>
+<td>0 one side, 1 alternating, 2 opposing pairs, 3 switch halfway</td>
+<td>0; elevator 1</td>
+</tr>
+<tr class="even">
+<td><code>random</code></td>
+<td>0 fixed, 1 random</td>
+<td>0; double-gate 1</td>
+</tr>
+<tr class="odd">
+<td><code>pos</code></td>
+<td>0–100%</td>
+<td>50; zigzag 10</td>
+</tr>
+<tr class="even">
+<td><code>end</code></td>
+<td>0–100%</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td><code>y</code></td>
+<td>0–100%</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td><code>delay</code></td>
+<td>0–3 s</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Type-specific fields (in addition to duration, interval, gap, speed
+and warn):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Heart</td>
+<td>side, pos</td>
+</tr>
+<tr class="even">
+<td>Custom-wall</td>
+<td>side, flow, random, pos, delay, seed</td>
+</tr>
+<tr class="odd">
+<td>Zigzag</td>
+<td>side, mode, flip, pos, end, cycles, edge</td>
+</tr>
+<tr class="even">
+<td>Double-gate</td>
+<td>axis, random, pos, delay, seed</td>
+</tr>
+<tr class="odd">
+<td>Elevator</td>
+<td>side, flow, random, pos, delay, seed</td>
+</tr>
+<tr class="even">
+<td>Crosshair</td>
+<td>pos, y, delay</td>
+</tr>
+</tbody>
+</table></div>
+<p>The editor previews patterns and can warn when a sequence extends
+beyond the wave duration. A duration of zero still creates an initial
+wall. Legacy <code>n</code> values can be converted into duration using
+<code>(n - 1) × interval</code>.</p>
+<h2 id="missile">Missile</h2>
+<p>Missile is available in the custom enemy selector. It has a separate
+settings dialog with animated preview, Reset, Save and Cancel. It
+travels across the arena and disappears after leaving it. Its red trail
+is a gameplay hazard rather than merely decoration. The rocket has a
+dedicated synthesized flight sound. Density zero disables trail
+emission. The trail alternates between two angular offsets; particles
+have no fixed lifetime in this build but are removed when leaving the
+arena or on wave reset.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Range / options</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>side</code></td>
+<td>0 left, 1 right, 2 top, 3 bottom, 4 random</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><code>random</code></td>
+<td>0 fixed, 1 random</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><code>pos</code></td>
+<td>0–100%</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td><code>speed</code></td>
+<td>25–300%</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td><code>bulletSpeed</code></td>
+<td>10–250%</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td><code>density</code></td>
+<td>0–200%</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td><code>interval</code></td>
+<td>0.08–2 s</td>
+<td>0.08</td>
+</tr>
+<tr class="even">
+<td><code>spread</code></td>
+<td>0–60°</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are game-only parameters. Effective trail interval is
+<code>interval × 100 / density</code> when density is positive. There
+are no editable lifetime or bullets-per-burst fields in the current
+settings dialog, despite unused localization strings for them. Missile
+is not used in the supplied official campaign. Server acceptance of
+Missile publications has not been independently verified.</p>
+<h2 id="wave-editor">Wave editor</h2>
+<p>Open the pencil icon, create or select a custom wave, enter a name
+and add enemy entries. BASE entries appear immediately; SPAWNS entries
+use a normalized time from 0 to 1 (0.5 means 11 seconds into a 22-second
+wave). Each entry specifies a type and count. Configurable enemies have
+additional settings. The enemy picker displays pixel icons. Preview
+without the player, replay, pause and return to the editor; use Play to
+attempt the wave. Copy and Paste transfer wave arrays as JSON. The name
+input accepts Latin letters, digits and spaces, up to 80 characters, and
+flags inappropriate names. Delete actions ask for confirmation.</p>
+<p>Example import:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span><span class="dt">&quot;name&quot;</span><span class="fu">:</span><span class="st">&quot;FIRST TEST&quot;</span><span class="fu">,</span><span class="dt">&quot;base&quot;</span><span class="fu">:</span><span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;type&quot;</span><span class="fu">:</span><span class="st">&quot;bouncer&quot;</span><span class="fu">,</span><span class="dt">&quot;count&quot;</span><span class="fu">:</span><span class="dv">1</span><span class="fu">}</span><span class="ot">]</span><span class="fu">,</span><span class="dt">&quot;spawns&quot;</span><span class="fu">:</span><span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;at&quot;</span><span class="fu">:</span><span class="dv">0</span><span class="er">.</span><span class="dv">5</span><span class="fu">,</span><span class="dt">&quot;type&quot;</span><span class="fu">:</span><span class="st">&quot;chaser&quot;</span><span class="fu">,</span><span class="dt">&quot;count&quot;</span><span class="fu">:</span><span class="dv">1</span><span class="fu">}</span><span class="ot">]</span><span class="fu">}</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ot">]</span></span></code></pre></div>
+<p>Import requires a nonempty array. Missing base/spawns become empty
+arrays, unknown types fall back to bouncer, counts are normalized to at
+least one, and spawn time is clamped to 0–1. Advanced settings are
+normalized to their supported ranges. A wave can be tested locally;
+clearing the current revision is required for publication.</p>
+<h2 id="accounts-and-community">Accounts and community</h2>
+<p>Registration uses an email, a six-digit verification code, nickname
+and password (8–128 characters). Existing users can log in and log out.
+The profile displays the nickname and received likes. The client
+supports local drafts, account wave loading, saving, revision-aware
+verification, publishing, updating and unpublishing. Editing a verified
+wave requires clearing the changed revision again before publishing. The
+community browser lists published waves, authors, likes and dislikes,
+and allows playing community content. A repeated vote can be removed;
+voting and publishing use the online service. Offline and loading states
+are displayed. The refresh button updates likes rather than restarting
+the game. Server-side limits, moderation rules and live availability are
+not established by this client-only review.</p>
+<h2 id="campaign-reference">Campaign reference</h2>
+<p>The following schedule is extracted from the supplied build. Times
+are seconds from the start of active play; BASE means immediate. Counts
+are entry counts, not necessarily the total number of objects produced
+by configurable patterns. Configuration values are listed exactly as
+stored in the campaign; omitted fields use defaults. The original
+spelling SPLITER is retained.</p>
+<h3 id="1-bouncers">1. BOUNCERS</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>3.30 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>9.90 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>16.50 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-chaser">2. CHASER</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>6.60 s</td>
+<td>chaser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>11.00 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>15.40 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-shooter">3. SHOOTER</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>5.50 s</td>
+<td>shooter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>11.00 s</td>
+<td>chaser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>16.50 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-bombers">4. BOMBERS</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>3.30 s</td>
+<td>bomber</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.80 s</td>
+<td>bomber</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>13.20 s</td>
+<td>bomber</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>17.60 s</td>
+<td>bomber</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-jumper">5. JUMPER</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4.40 s</td>
+<td>jumper</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.80 s</td>
+<td>shooter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>13.20 s</td>
+<td>shooter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-guard">6. GUARD</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4.40 s</td>
+<td>guard</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>11.00 s</td>
+<td>shooter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>15.40 s</td>
+<td>jumper</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="7-tongue">7. TONGUE</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>BASE</td>
+<td>shooter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>4.40 s</td>
+<td>tongue</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>11.00 s</td>
+<td>bomber</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>15.40 s</td>
+<td>bomber</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="8-laser">8. LASER</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2.20 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>4.40 s</td>
+<td>shooter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>6.60 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>11.00 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>11.00 s</td>
+<td>guard</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>15.40 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>19.80 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-on-the-run">9. ON THE RUN</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>chaser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>BASE</td>
+<td>shooter</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>4.40 s</td>
+<td>jumper</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>8.80 s</td>
+<td>tongue</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>13.20 s</td>
+<td>shooter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>17.60 s</td>
+<td>tongue</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10-bouncer-flood">10. BOUNCER FLOOD</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">3</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4.40 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.80 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>13.20 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>17.60 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="11-bomber-chaos">11. BOMBER CHAOS</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bomber</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2.20 s</td>
+<td>bomber</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>4.40 s</td>
+<td>bomber</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>6.60 s</td>
+<td>bomber</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.80 s</td>
+<td>bomber</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>11.00 s</td>
+<td>bomber</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>13.20 s</td>
+<td>bomber</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>15.40 s</td>
+<td>bomber</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>17.60 s</td>
+<td>bomber</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>19.80 s</td>
+<td>bomber</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-spider-dance">12. SPIDER DANCE</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>tongue</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4.40 s</td>
+<td>tongue</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.80 s</td>
+<td>tongue</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>13.20 s</td>
+<td>tongue</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>17.60 s</td>
+<td>tongue</td>
+<td style="text-align: right;">3</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13-shooter-party">13. SHOOTER PARTY</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>shooter</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4.40 s</td>
+<td>shooter</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>11.00 s</td>
+<td>shooter</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>15.40 s</td>
+<td>shooter</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="14-big-laser">14. BIG LASER</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>bouncer</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>BASE</td>
+<td>guard</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>0.22 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>0.88 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>1.54 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2.20 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>2.86 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>3.52 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>4.18 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4.84 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>5.50 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>6.16 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>6.82 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>7.48 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.14 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>8.80 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>9.46 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>10.12 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>10.78 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>11.44 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>12.10 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>12.76 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>13.42 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>14.08 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>14.74 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>15.40 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>16.06 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>16.72 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>17.38 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>18.04 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>18.70 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>19.36 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>20.02 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>20.68 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>21.34 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="15-gates">15. GATES</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>guard</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>BASE</td>
+<td>shooter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>4.40 s</td>
+<td>guard</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>8.80 s</td>
+<td>shooter</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>13.20 s</td>
+<td>guard</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>17.60 s</td>
+<td>guard</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="16-snake">16. SNAKE</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>guard</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>BASE</td>
+<td>shooter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>2.20 s</td>
+<td>chaser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2.86 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>6.60 s</td>
+<td>snake</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>7.26 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>7.92 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>8.58 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>11.00 s</td>
+<td>snake</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>14.30 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>14.96 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>15.62 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>18.70 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>19.36 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>20.02 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="17-spliter">17. SPLITER</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>splitter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4.40 s</td>
+<td>splitter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.80 s</td>
+<td>splitter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>13.20 s</td>
+<td>splitter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>17.60 s</td>
+<td>splitter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="18-wall">18. WALL</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>guard</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>BASE</td>
+<td>splitter</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>2.20 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=2, flow=0, random=0, pos=50, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=1.5</td>
+</tr>
+<tr class="even">
+<td>4.40 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>6.60 s</td>
+<td>double-gate</td>
+<td style="text-align: right;">1</td>
+<td>axis=0, random=1, pos=50, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=1</td>
+</tr>
+<tr class="even">
+<td>8.80 s</td>
+<td>tongue</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>11.00 s</td>
+<td>wall</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>13.20 s</td>
+<td>guard</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>15.40 s</td>
+<td>wall</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>17.60 s</td>
+<td>double-gate</td>
+<td style="text-align: right;">1</td>
+<td>axis=0, random=1, pos=50, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>19.80 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=2, flow=0, random=0, pos=50, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="19-memory">19. MEMORY</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.22 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=2, flow=0, random=0, pos=80, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="even">
+<td>1.10 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=1, flow=0, random=0, pos=80, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>2.20 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=20, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="even">
+<td>3.30 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=0, flow=0, random=0, pos=20, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>4.40 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=2, flow=0, random=0, pos=80, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="even">
+<td>5.06 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=1, flow=0, random=0, pos=80, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>5.72 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=20, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="even">
+<td>6.38 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=0, flow=0, random=0, pos=20, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>7.70 s</td>
+<td>double-gate</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>7.70 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.80 s</td>
+<td>double-gate</td>
+<td style="text-align: right;">1</td>
+<td>axis=1, random=0, pos=50, delay=0, seed=0, duration=12, interval=1,
+gap=25, speed=100, warn=0.6</td>
+</tr>
+<tr class="even">
+<td>8.80 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.80 s</td>
+<td>guard</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>9.46 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>10.12 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>10.78 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>11.44 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>12.10 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>12.76 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>13.42 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>14.08 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>14.74 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>15.40 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>16.06 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>16.72 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>17.38 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>18.04 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>18.70 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>19.36 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>20.02 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>20.68 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>21.34 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="20-wave">20. WAVE</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASE</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>0.66 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>1.32 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>1.98 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>2.64 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>3.30 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>3.96 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4.40 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=0, flow=0, random=0, pos=60, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.2</td>
+</tr>
+<tr class="odd">
+<td>4.40 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=1, flow=0, random=0, pos=60, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.1</td>
+</tr>
+<tr class="even">
+<td>4.62 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>5.06 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=0, flow=0, random=0, pos=40, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.1</td>
+</tr>
+<tr class="even">
+<td>5.06 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=1, flow=0, random=0, pos=40, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.1</td>
+</tr>
+<tr class="odd">
+<td>5.28 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>5.50 s</td>
+<td>double-gate</td>
+<td style="text-align: right;">1</td>
+<td>axis=0, random=0, pos=50, delay=0, seed=0, duration=1.5,
+interval=0.4, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>5.94 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>6.60 s</td>
+<td>double-gate</td>
+<td style="text-align: right;">1</td>
+<td>axis=0, random=0, pos=60, delay=0, seed=0, duration=1.5,
+interval=0.4, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>6.60 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>7.26 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>7.70 s</td>
+<td>double-gate</td>
+<td style="text-align: right;">1</td>
+<td>axis=0, random=0, pos=70, delay=0, seed=0, duration=1.5,
+interval=0.4, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="even">
+<td>7.92 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>8.58 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>8.80 s</td>
+<td>double-gate</td>
+<td style="text-align: right;">1</td>
+<td>axis=0, random=0, pos=80, delay=0, seed=0, duration=1.5,
+interval=0.4, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>9.24 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>9.90 s</td>
+<td>double-gate</td>
+<td style="text-align: right;">1</td>
+<td>axis=0, random=0, pos=90, delay=0, seed=0, duration=2, interval=0.2,
+gap=25, speed=100, warn=0.1</td>
+</tr>
+<tr class="odd">
+<td>9.90 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>12.10 s</td>
+<td>zigzag</td>
+<td style="text-align: right;">1</td>
+<td>side=3, mode=3, flip=0, pos=10, end=100, cycles=2, edge=1,
+duration=10, interval=0.15, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>13.20 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>13.20 s</td>
+<td>jumper</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>13.20 s</td>
+<td>bouncer</td>
+<td style="text-align: right;">2</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>13.86 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>14.52 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>15.18 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>15.84 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>16.50 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>17.16 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>17.82 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>18.48 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>19.14 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>19.80 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>20.46 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>21.12 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>21.78 s</td>
+<td>laser</td>
+<td style="text-align: right;">1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="finale-the-end">Finale. THE END</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Type</th>
+<th style="text-align: right;">Count</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.22 s</td>
+<td>heart</td>
+<td style="text-align: right;">1</td>
+<td>side=2, pos=50, duration=21, interval=0.5, gap=25, speed=7.4,
+warn=0.5</td>
+</tr>
+<tr class="even">
+<td>2.20 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=20, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=150, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>6.60 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=80, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=125, warn=0.5</td>
+</tr>
+<tr class="even">
+<td>8.80 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=20, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=100, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>11.00 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=80, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=90, warn=0.5</td>
+</tr>
+<tr class="even">
+<td>13.20 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=20, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=80, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>14.30 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=80, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=70, warn=0.5</td>
+</tr>
+<tr class="even">
+<td>15.40 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=20, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=50, warn=0.5</td>
+</tr>
+<tr class="odd">
+<td>16.50 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=80, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=30, warn=0.5</td>
+</tr>
+<tr class="even">
+<td>17.60 s</td>
+<td>custom-wall</td>
+<td style="text-align: right;">1</td>
+<td>side=3, flow=0, random=0, pos=20, delay=0, seed=0, duration=0,
+interval=0.65, gap=25, speed=10, warn=0.5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="faq">FAQ</h2>
+<p><strong>Do I need to install anything?</strong> No; the game runs in
+a browser.</p>
+<p><strong>Do I need an account?</strong> The campaign is local; account
+features are used for online publishing and synchronization.</p>
+<p><strong>Can I attack enemies?</strong> The player controls movement,
+not a weapon.</p>
+<p><strong>Why is a wave locked?</strong> Campaign progress unlocks
+waves sequentially.</p>
+<p><strong>Why can I not publish?</strong> Check account status,
+connectivity, name validity and whether the current wave revision has
+been cleared.</p>
+<p><strong>Is the game open source?</strong> This documentation
+describes public-facing behavior. No source-code license is asserted
+here.</p>
+<p><strong>What happens at the end?</strong> THE END uses a heart motif
+and a closing sequence with a death count, a breakdown of tracked
+standard hazards and a retry prompt. The client also contains a special
+zero-death message.</p>
+<h2 id="about-this-reference">About this reference</h2>
+<p>Source: supplied EvilWave MISSILE online HTML build, static client
+analysis. No version number was supplied. This reference does not claim
+live server verification or exhaustive browser playtesting. Campaign
+data and editor ranges were extracted from the build, not inferred from
+the older documentation. Official author credit: Vidokl.</p>
+</main><footer>Official EvilWave documentation · Vidokl</footer></body></html>
